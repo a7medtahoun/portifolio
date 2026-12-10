@@ -30,7 +30,7 @@ class SoftwareScreen extends StatelessWidget {
                   // سكرول احتياطي: بيظهر بس لو الشاشة قصيرة جداً أو موبايل
                   child: ConstrainedBox(
                     constraints: BoxConstraints(minHeight: box.maxHeight),
-                    child: Center(
+                    child: Center( 
                       child: Padding(
                         padding: EdgeInsets.symmetric(
                             horizontal: 16, vertical: wide ? 12 : 56),

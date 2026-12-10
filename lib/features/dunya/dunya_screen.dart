@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/core/utils/app_routes.dart';
+import 'package:portfolio/features/mobile/mobile_screen.dart';
 import 'package:portfolio/features/software/software_screen.dart';
+
 import '../../core/constants/app_strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/screen_helper.dart';
@@ -17,12 +19,16 @@ class DunyaScreen extends StatelessWidget {
     // لسه مفيش صفحات للفروع، هنربطها بعدين
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        backgroundColor: AppColors.darkRed,
-        behavior: SnackBarBehavior.floating,
-        content: Text('${b.title}: ${AppStrings.comingSoon}',
-            textAlign: TextAlign.center),
-      ));
+      ..showSnackBar(
+        SnackBar(
+          backgroundColor: AppColors.darkRed,
+          behavior: SnackBarBehavior.floating,
+          content: Text(
+            '${b.title}: ${AppStrings.comingSoon}',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
   }
 
   @override
@@ -47,7 +53,9 @@ class DunyaScreen extends StatelessWidget {
                         constraints: const BoxConstraints(maxWidth: 800),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 48),
+                            horizontal: 16,
+                            vertical: 48,
+                          ),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -57,10 +65,17 @@ class DunyaScreen extends StatelessWidget {
                                 k: k,
                                 onSelect: (b) {
                                   if (b.title == AppStrings.softwareTitle) {
-                                    Navigator.of(context).push(AppRoutes.fade(const SoftwareScreen()));
-                                    return;
+                                    Navigator.of(context).push(
+                                      AppRoutes.fade(const SoftwareScreen()),
+                                    );
+                                  } else if (b.title ==
+                                      AppStrings.mobileTitle) {
+                                    Navigator.of(context).push(
+                                      AppRoutes.fade(const MobileScreen()),
+                                    );
+                                  } else {
+                                    _onSelect(context, b);
                                   }
-                                  _onSelect(context, b);
                                 },
                               ),
                             ],

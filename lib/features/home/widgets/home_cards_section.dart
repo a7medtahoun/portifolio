@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:portfolio/core/utils/app_routes.dart';
+import 'package:portfolio/features/deen/deen_screen.dart';
 import 'package:portfolio/features/dunya/dunya_screen.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
@@ -42,20 +43,8 @@ class HomeCardsSection extends StatelessWidget {
   ];
 
 void _open(BuildContext context, int i) {
-  if (i == 0) {
-    Navigator.of(context).push(AppRoutes.fade(const DunyaScreen()));
-    return;
-  }
-  // الدين لسه مش جاهز
-  final data = _cards[i];
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
-      backgroundColor: AppColors.darkRed,
-      behavior: SnackBarBehavior.floating,
-      content: Text('${data.title}: ${AppStrings.comingSoon}',
-          textAlign: TextAlign.center),
-    ));
+  final Widget page = i == 0 ? const DunyaScreen() : const DeenScreen();
+  Navigator.of(context).push(AppRoutes.fade(page));
 }
 
   Widget _circle(BuildContext context, int i) {
